@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindMatrix Debug Lab — Find and fix bugs in code like a real developer">
+    <title>MindMatrix — Debug Lab</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="debug-page">
+        <!-- Language Selector -->
+        <div class="lang-selector" id="langSelector">
+            <span class="lang-label">SELECT LANGUAGE:</span>
+            <button class="lang-btn active" data-lang="java">Java</button>
+            <button class="lang-btn" data-lang="python">Python</button>
+            <button class="lang-btn" data-lang="c">C</button>
+        </div>
+
+        <!-- Question Grid Navigation -->
+        <div class="question-grid" id="questionGrid"></div>
+
+        <!-- Main Debug Workspace -->
+        <div class="debug-workspace" id="debugWorkspace">
+            <div class="loader"><div class="spinner"></div>Select a language to begin...</div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/debug-data.js"></script>
+    <script src="js/debug.js"></script>
+</body>
+</html>

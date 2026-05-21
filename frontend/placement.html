@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindMatrix — Placement Prep</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .placement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .placement-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+        .placement-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ats-checker-card {
+            background: rgba(0, 255, 128, 0.05);
+            border: 1px solid var(--accent);
+            padding: 24px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .ats-checker-card:hover {
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-5px);
+        }
+        .company-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .company-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .company-item:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+            transform: scale(1.02);
+        }
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .company-logo {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0a0a0a;
+            font-size: 0.8rem;
+        }
+        .company-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .visit-btn {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        @media(max-width: 900px) {
+            .placement-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="page-container">
+        <div class="page-header">
+            <h1><span class="icon">🎯</span> Placement Preparation</h1>
+            <p>Master your interviews and land your dream job.</p>
+        </div>
+
+        <div class="placement-grid">
+            <!-- Section 1: ATS Resume Builder -->
+            <div class="placement-section">
+                <h2><span>📄</span> ATS Resume Checker</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">Optimize your resume for Applicant Tracking Systems to get more interview calls.</p>
+                <div class="ats-checker-card" onclick="window.open('https://enhancv.com/resources/resume-checker/', '_blank')">
+                    <div style="font-size: 3rem; margin-bottom: 16px;">🚀</div>
+                    <h3>Analyze Your Resume</h3>
+                    <p style="font-size: 0.85rem; margin-top: 8px;">Check your score, find keywords, and improve your formatting.</p>
+                    <button class="btn btn-primary btn-sm" style="margin-top: 20px;">Open ATS Checker</button>
+                </div>
+                <div style="margin-top: 24px;">
+                    <h4 style="font-size: 0.9rem; margin-bottom: 12px; color: var(--accent);">Why use an ATS Checker?</h4>
+                    <ul style="color: var(--text-secondary); font-size: 0.85rem; padding-left: 20px;">
+                        <li>Identify missing keywords for specific roles.</li>
+                        <li>Fix formatting issues that confuse AI scanners.</li>
+                        <li>Ensure your contact info is parsed correctly.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 2: Company Previous Year Questions -->
+            <div class="placement-section">
+                <h2><span>🏢</span> Company Specific Q&A</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px;">Practice questions that were actually asked in previous placement drives.</p>
+                <div class="company-list">
+                    <div class="company-item" onclick="window.open('https://jobhuntdaily.com/placement-papers/google', '_blank')">
+                        <div class="company-info">
+                            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/google/google-original.svg" alt="Google Logo" class="company-logo" style="object-fit: contain; padding: 4px;">
+                            <span class="company-name">Google</span>
+                        </div>
+                        <span class="visit-btn">Practice →</span>
+                    </div>
+                    <div class="company-item" onclick="window.open('https://www.assessmentcentrehq.com/amazon-assessment-test/', '_blank')">
+                        <div class="company-info">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg" alt="Amazon Logo" class="company-logo" style="object-fit: contain; padding: 4px;">
+                            <span class="company-name">Amazon</span>
+                        </div>
+                        <span class="visit-btn">Practice →</span>
+                    </div>
+                    <div class="company-item" onclick="window.open('https://prepinsta.com/tcs/placement-papers/', '_blank')">
+                        <div class="company-info">
+                            <img src="https://www.google.com/s2/favicons?domain=tcs.com&sz=128" alt="TCS Logo" class="company-logo" style="object-fit: contain; padding: 4px;">
+                            <span class="company-name">Tata (TCS)</span>
+                        </div>
+                        <span class="visit-btn">Practice →</span>
+                    </div>
+                    <div class="company-item" onclick="window.open('https://prepinsta.com/infosys/placement-papers/', '_blank')">
+                        <div class="company-info">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Infosys_logo.svg" alt="Infosys Logo" class="company-logo" style="object-fit: contain; padding: 4px;">
+                            <span class="company-name">Infosys</span>
+                        </div>
+                        <span class="visit-btn">Practice →</span>
+                    </div>
+                    <div class="company-item" onclick="window.open('https://www.geeksforgeeks.org/jaro-education-interview-experience/', '_blank')">
+                        <div class="company-info">
+                            <img src="https://www.google.com/s2/favicons?domain=jaroeducation.com&sz=128" alt="Jaro Education Logo" class="company-logo" style="object-fit: contain; padding: 4px;">
+                            <span class="company-name">Jaro Education</span>
+                        </div>
+                        <span class="visit-btn">Practice →</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAuth();
+            renderNavbar('placement');
+        });
+    </script>
+</body>
+</html>

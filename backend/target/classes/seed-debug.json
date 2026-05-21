@@ -1,0 +1,542 @@
+﻿[
+    {
+        "title":  "Array Sum Calculator",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class ArraySum {\\n    public static void main(String[] args) {\\n        int[] nums = {1, 2, 3, 4, 5};\\n        int sum = 0;\\n        for (int i = 0; i \u003c= nums.length; i++) {\\n            sum += nums[i];\\n        }\\n        System.out.println(\"Sum: \" + sum);\\n    }\\n}",
+        "correctCode":  "public class ArraySum {\\n    public static void main(String[] args) {\\n        int[] nums = {1, 2, 3, 4, 5};\\n        int sum = 0;\\n        for (int i = 0; i \u003c nums.length; i++) {\\n            sum += nums[i];\\n        }\\n        System.out.println(\"Sum: \" + sum);\\n    }\\n}",
+        "hint":  "Check the loop boundary condition carefully.",
+        "explanation":  "The loop uses \u003c= instead of \u003c, causing an ArrayIndexOutOfBoundsException. Array indices go from 0 to length-1."
+    },
+    {
+        "title":  "String Comparison",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class StringCheck {\\n    public static void main(String[] args) {\\n        String a = new String(\"hello\");\\n        String b = new String(\"hello\");\\n        if (a == b) {\\n            System.out.println(\"Equal\");\\n        } else {\\n            System.out.println(\"Not Equal\");\\n        }\\n    }\\n}",
+        "correctCode":  "public class StringCheck {\\n    public static void main(String[] args) {\\n        String a = new String(\"hello\");\\n        String b = new String(\"hello\");\\n        if (a.equals(b)) {\\n            System.out.println(\"Equal\");\\n        } else {\\n            System.out.println(\"Not Equal\");\\n        }\\n    }\\n}",
+        "hint":  "How do you compare String content in Java?",
+        "explanation":  "== compares references, not content. Use .equals() to compare String values."
+    },
+    {
+        "title":  "Factorial Function",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class Factorial {\\n    public static int factorial(int n) {\\n        int result = 0;\\n        for (int i = 1; i \u003c= n; i++) {\\n            result *= i;\\n        }\\n        return result;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(factorial(5));\\n    }\\n}",
+        "correctCode":  "public class Factorial {\\n    public static int factorial(int n) {\\n        int result = 1;\\n        for (int i = 1; i \u003c= n; i++) {\\n            result *= i;\\n        }\\n        return result;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(factorial(5));\\n    }\\n}",
+        "hint":  "What happens when you multiply anything by 0?",
+        "explanation":  "result is initialized to 0. Multiplying by 0 always gives 0. It should start at 1."
+    },
+    {
+        "title":  "Reverse a String",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class ReverseString {\\n    public static String reverse(String s) {\\n        String result = \"\";\\n        for (int i = s.length(); i \u003e= 0; i--) {\\n            result += s.charAt(i);\\n        }\\n        return result;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(reverse(\"hello\"));\\n    }\\n}",
+        "correctCode":  "public class ReverseString {\\n    public static String reverse(String s) {\\n        String result = \"\";\\n        for (int i = s.length() - 1; i \u003e= 0; i--) {\\n            result += s.charAt(i);\\n        }\\n        return result;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(reverse(\"hello\"));\\n    }\\n}",
+        "hint":  "What is the valid index range for charAt()?",
+        "explanation":  "Starting at s.length() causes StringIndexOutOfBoundsException. Should start at s.length() - 1."
+    },
+    {
+        "title":  "Find Maximum in Array",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class FindMax {\\n    public static void main(String[] args) {\\n        int[] arr = {3, 7, 2, 9, 4};\\n        int max = 0;\\n        for (int i = 0; i \u003c arr.length; i++) {\\n            if (arr[i] \u003e max) {\\n                max = arr[i];\\n            }\\n        }\\n        System.out.println(\"Max: \" + max);\\n    }\\n}",
+        "correctCode":  "public class FindMax {\\n    public static void main(String[] args) {\\n        int[] arr = {3, 7, 2, 9, 4};\\n        int max = arr[0];\\n        for (int i = 1; i \u003c arr.length; i++) {\\n            if (arr[i] \u003e max) {\\n                max = arr[i];\\n            }\\n        }\\n        System.out.println(\"Max: \" + max);\\n    }\\n}",
+        "hint":  "What if all numbers in the array are negative?",
+        "explanation":  "Initializing max to 0 fails for arrays with all negative numbers. Initialize with arr[0] instead."
+    },
+    {
+        "title":  "Even or Odd Checker",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class EvenOdd {\\n    public static void main(String[] args) {\\n        int num = 7;\\n        if (num % 2 = 0) {\\n            System.out.println(\"Even\");\\n        } else {\\n            System.out.println(\"Odd\");\\n        }\\n    }\\n}",
+        "correctCode":  "public class EvenOdd {\\n    public static void main(String[] args) {\\n        int num = 7;\\n        if (num % 2 == 0) {\\n            System.out.println(\"Even\");\\n        } else {\\n            System.out.println(\"Odd\");\\n        }\\n    }\\n}",
+        "hint":  "Look at the operator used in the if condition.",
+        "explanation":  "Single = is assignment, not comparison. Use == for equality check."
+    },
+    {
+        "title":  "Bubble Sort",
+        "language":  "java",
+        "difficulty":  "Hard",
+        "buggyCode":  "public class BubbleSort {\\n    public static void sort(int[] arr) {\\n        for (int i = 0; i \u003c arr.length; i++) {\\n            for (int j = 0; j \u003c arr.length; j++) {\\n                if (arr[j] \u003e arr[j + 1]) {\\n                    int temp = arr[j];\\n                    arr[j] = arr[j + 1];\\n                    arr[j + 1] = temp;\\n                }\\n            }\\n        }\\n    }\\n    public static void main(String[] args) {\\n        int[] arr = {5, 3, 8, 1, 2};\\n        sort(arr);\\n        for (int n : arr) System.out.print(n + \" \");\\n    }\\n}",
+        "correctCode":  "public class BubbleSort {\\n    public static void sort(int[] arr) {\\n        for (int i = 0; i \u003c arr.length - 1; i++) {\\n            for (int j = 0; j \u003c arr.length - 1 - i; j++) {\\n                if (arr[j] \u003e arr[j + 1]) {\\n                    int temp = arr[j];\\n                    arr[j] = arr[j + 1];\\n                    arr[j + 1] = temp;\\n                }\\n            }\\n        }\\n    }\\n    public static void main(String[] args) {\\n        int[] arr = {5, 3, 8, 1, 2};\\n        sort(arr);\\n        for (int n : arr) System.out.print(n + \" \");\\n    }\\n}",
+        "hint":  "Check both loop boundaries. What happens when j+1 goes out of bounds?",
+        "explanation":  "Inner loop goes to arr.length causing arr[j+1] to be out of bounds. Should be arr.length - 1 - i."
+    },
+    {
+        "title":  "Fibonacci Sequence",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class Fibonacci {\\n    public static int fib(int n) {\\n        if (n == 0) return 0;\\n        if (n == 1) return 1;\\n        return fib(n - 1) + fib(n - 3);\\n    }\\n    public static void main(String[] args) {\\n        for (int i = 0; i \u003c 8; i++)\\n            System.out.print(fib(i) + \" \");\\n    }\\n}",
+        "correctCode":  "public class Fibonacci {\\n    public static int fib(int n) {\\n        if (n == 0) return 0;\\n        if (n == 1) return 1;\\n        return fib(n - 1) + fib(n - 2);\\n    }\\n    public static void main(String[] args) {\\n        for (int i = 0; i \u003c 8; i++)\\n            System.out.print(fib(i) + \" \");\\n    }\\n}",
+        "hint":  "Check the recursive formula for Fibonacci.",
+        "explanation":  "fib(n-3) should be fib(n-2). Fibonacci is f(n) = f(n-1) + f(n-2)."
+    },
+    {
+        "title":  "ArrayList Remove",
+        "language":  "java",
+        "difficulty":  "Hard",
+        "buggyCode":  "import java.util.ArrayList;\\npublic class RemoveEvens {\\n    public static void main(String[] args) {\\n        ArrayList\u003cInteger\u003e list = new ArrayList\u003c\u003e();\\n        list.add(1); list.add(2); list.add(3); list.add(4); list.add(5);\\n        for (int i = 0; i \u003c list.size(); i++) {\\n            if (list.get(i) % 2 == 0) {\\n                list.remove(i);\\n            }\\n        }\\n        System.out.println(list);\\n    }\\n}",
+        "correctCode":  "import java.util.ArrayList;\\npublic class RemoveEvens {\\n    public static void main(String[] args) {\\n        ArrayList\u003cInteger\u003e list = new ArrayList\u003c\u003e();\\n        list.add(1); list.add(2); list.add(3); list.add(4); list.add(5);\\n        for (int i = list.size() - 1; i \u003e= 0; i--) {\\n            if (list.get(i) % 2 == 0) {\\n                list.remove(i);\\n            }\\n        }\\n        System.out.println(list);\\n    }\\n}",
+        "hint":  "What happens to indices when you remove an element while iterating forward?",
+        "explanation":  "Removing while iterating forward skips elements because indices shift. Iterate backwards instead."
+    },
+    {
+        "title":  "Null Pointer Check",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class NullCheck {\\n    public static int getLength(String s) {\\n        return s.length();\\n    }\\n    public static void main(String[] args) {\\n        String text = null;\\n        System.out.println(getLength(text));\\n    }\\n}",
+        "correctCode":  "public class NullCheck {\\n    public static int getLength(String s) {\\n        if (s == null) return 0;\\n        return s.length();\\n    }\\n    public static void main(String[] args) {\\n        String text = null;\\n        System.out.println(getLength(text));\\n    }\\n}",
+        "hint":  "What happens when you call a method on null?",
+        "explanation":  "Calling .length() on null throws NullPointerException. Add a null check before accessing methods."
+    },
+    {
+        "title":  "Missing Return Statement",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class Add {\\n    public static int sum(int a, int b) {\\n        int s = a + b;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(sum(2, 3));\\n    }\\n}",
+        "correctCode":  "public class Add {\\n    public static int sum(int a, int b) {\\n        int s = a + b;\\n        return s;\\n    }\\n    public static void main(String[] args) {\\n        System.out.println(sum(2, 3));\\n    }\\n}",
+        "hint":  "What must a method returning int do?",
+        "explanation":  "The method declares it returns an int but lacks a return statement."
+    },
+    {
+        "title":  "Integer Division",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class Div {\\n    public static void main(String[] args) {\\n        double result = 5 / 2;\\n        System.out.println(result);\\n    }\\n}",
+        "correctCode":  "public class Div {\\n    public static void main(String[] args) {\\n        double result = 5.0 / 2;\\n        System.out.println(result);\\n    }\\n}",
+        "hint":  "5 / 2 performs integer division.",
+        "explanation":  "Integer division drops the decimal. Make one operand a double (e.g. 5.0) for precise division."
+    },
+    {
+        "title":  "Uninitialized Variable",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class Uninit {\\n    public static void main(String[] args) {\\n        int x;\\n        System.out.println(x);\\n    }\\n}",
+        "correctCode":  "public class Uninit {\\n    public static void main(String[] args) {\\n        int x = 0;\\n        System.out.println(x);\\n    }\\n}",
+        "hint":  "Local variables must be initialized before use.",
+        "explanation":  "Local variables do not have default values in Java. Initialize x before printing."
+    },
+    {
+        "title":  "Array Initialization",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class ArrInit {\\n    public static void main(String[] args) {\\n        int[] arr = new int[5];\\n        arr = {1, 2, 3, 4, 5};\\n    }\\n}",
+        "correctCode":  "public class ArrInit {\\n    public static void main(String[] args) {\\n        int[] arr = {1, 2, 3, 4, 5};\\n    }\\n}",
+        "hint":  "Array constants can only be used in initializers.",
+        "explanation":  "You cannot reassign an array using the shorthand {} syntax after declaration."
+    },
+    {
+        "title":  "Class Cast Exception",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class Cast {\\n    public static void main(String[] args) {\\n        Object obj = \"Hello\";\\n        Integer num = (Integer) obj;\\n    }\\n}",
+        "correctCode":  "public class Cast {\\n    public static void main(String[] args) {\\n        Object obj = \"Hello\";\\n        if (obj instanceof Integer) {\\n            Integer num = (Integer) obj;\\n        }\\n    }\\n}",
+        "hint":  "Can you cast a String to an Integer directly?",
+        "explanation":  "Casting a String object to Integer throws ClassCastException. Use instanceof check."
+    },
+    {
+        "title":  "Concurrent Modification",
+        "language":  "java",
+        "difficulty":  "Hard",
+        "buggyCode":  "import java.util.*;\\npublic class ConMod {\\n    public static void main(String[] args) {\\n        List\u003cString\u003e list = new ArrayList\u003c\u003e(Arrays.asList(\"a\", \"b\", \"c\"));\\n        for (String s : list) {\\n            if (s.equals(\"b\")) list.remove(s);\\n        }\\n    }\\n}",
+        "correctCode":  "import java.util.*;\\npublic class ConMod {\\n    public static void main(String[] args) {\\n        List\u003cString\u003e list = new ArrayList\u003c\u003e(Arrays.asList(\"a\", \"b\", \"c\"));\\n        Iterator\u003cString\u003e it = list.iterator();\\n        while (it.hasNext()) {\\n            if (it.next().equals(\"b\")) it.remove();\\n        }\\n    }\\n}",
+        "hint":  "You cannot modify a collection while iterating over it with a for-each loop.",
+        "explanation":  "Modifying a list in a for-each loop throws ConcurrentModificationException. Use an Iterator."
+    },
+    {
+        "title":  "Static Context",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class StaticCtx {\\n    int x = 10;\\n    public static void main(String[] args) {\\n        System.out.println(x);\\n    }\\n}",
+        "correctCode":  "public class StaticCtx {\\n    static int x = 10;\\n    public static void main(String[] args) {\\n        System.out.println(x);\\n    }\\n}",
+        "hint":  "Can a static method access a non-static variable?",
+        "explanation":  "Non-static variable x cannot be referenced from a static context. Make x static."
+    },
+    {
+        "title":  "Infinite Recursion",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "public class Recursion {\\n    public static void run() {\\n        run();\\n    }\\n    public static void main(String[] args) {\\n        run();\\n    }\\n}",
+        "correctCode":  "public class Recursion {\\n    public static void run(int count) {\\n        if(count == 0) return;\\n        run(count - 1);\\n    }\\n    public static void main(String[] args) {\\n        run(5);\\n    }\\n}",
+        "hint":  "What stops the method from calling itself forever?",
+        "explanation":  "Missing base case causes StackOverflowError. Provide a condition to terminate recursion."
+    },
+    {
+        "title":  "Switch Fallthrough",
+        "language":  "java",
+        "difficulty":  "Easy",
+        "buggyCode":  "public class SwitchFall {\\n    public static void main(String[] args) {\\n        int day = 1;\\n        switch(day) {\\n            case 1: System.out.println(\"Mon\");\\n            case 2: System.out.println(\"Tue\");\\n        }\\n    }\\n}",
+        "correctCode":  "public class SwitchFall {\\n    public static void main(String[] args) {\\n        int day = 1;\\n        switch(day) {\\n            case 1: System.out.println(\"Mon\"); break;\\n            case 2: System.out.println(\"Tue\"); break;\\n        }\\n    }\\n}",
+        "hint":  "What happens after the code for case 1 executes?",
+        "explanation":  "Without break statements, execution falls through to the next case."
+    },
+    {
+        "title":  "Method Overriding",
+        "language":  "java",
+        "difficulty":  "Medium",
+        "buggyCode":  "class Animal {\\n    void speak() { System.out.println(\"Animal\"); }\\n}\\nclass Dog extends Animal {\\n    void Speak() { System.out.println(\"Dog\"); }\\n}",
+        "correctCode":  "class Animal {\\n    void speak() { System.out.println(\"Animal\"); }\\n}\\nclass Dog extends Animal {\\n    @Override\\n    void speak() { System.out.println(\"Dog\"); }\\n}",
+        "hint":  "Check the capitalization of the method name.",
+        "explanation":  "Speak() is capitalized, so it does not override speak(). Use @Override and match case."
+    },
+    {
+        "title":  "List Index Sum",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "numbers = [10, 20, 30, 40, 50]\\ntotal = 0\\nfor i in range(1, len(numbers)):\\n    total += numbers[i]\\nprint(\"Sum:\", total)",
+        "correctCode":  "numbers = [10, 20, 30, 40, 50]\\ntotal = 0\\nfor i in range(0, len(numbers)):\\n    total += numbers[i]\\nprint(\"Sum:\", total)",
+        "hint":  "What index does the loop start from?",
+        "explanation":  "range(1, ...) skips index 0, missing the first element. Should start from 0."
+    },
+    {
+        "title":  "Dictionary Access",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "student = {\"name\": \"Alice\", \"age\": 20}\\nprint(\"Grade:\", student[\"grade\"])",
+        "correctCode":  "student = {\"name\": \"Alice\", \"age\": 20}\\nprint(\"Grade:\", student.get(\"grade\", \"N/A\"))",
+        "hint":  "What happens when you access a key that does not exist?",
+        "explanation":  "Accessing a non-existent key with [] raises KeyError. Use .get() with a default value."
+    },
+    {
+        "title":  "Infinite While Loop",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "count = 0\\nwhile count \u003c 5:\\n    print(count)",
+        "correctCode":  "count = 0\\nwhile count \u003c 5:\\n    print(count)\\n    count += 1",
+        "hint":  "Does the loop variable ever change?",
+        "explanation":  "count is never incremented, causing an infinite loop. Add count += 1 inside the loop."
+    },
+    {
+        "title":  "Function Default Argument",
+        "language":  "python",
+        "difficulty":  "Hard",
+        "buggyCode":  "def add_item(item, items=[]):\\n    items.append(item)\\n    return items\\n\\nprint(add_item(\"a\"))\\nprint(add_item(\"b\"))",
+        "correctCode":  "def add_item(item, items=None):\\n    if items is None:\\n        items = []\\n    items.append(item)\\n    return items\\n\\nprint(add_item(\"a\"))\\nprint(add_item(\"b\"))",
+        "hint":  "Mutable default arguments in Python are shared across calls.",
+        "explanation":  "Default mutable arguments like [] are shared between function calls. Use None and create a new list inside."
+    },
+    {
+        "title":  "Integer Division",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "a = 7\\nb = 2\\nresult = a / b\\nprint(\"Integer division:\", result)",
+        "correctCode":  "a = 7\\nb = 2\\nresult = a // b\\nprint(\"Integer division:\", result)",
+        "hint":  "Which operator gives integer division in Python 3?",
+        "explanation":  "/ gives float division (3.5). Use // for integer division (3)."
+    },
+    {
+        "title":  "String Reverse Check",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "def is_palindrome(s):\\n    reversed_s = s.reverse()\\n    return s == reversed_s\\n\\nprint(is_palindrome(\"racecar\"))",
+        "correctCode":  "def is_palindrome(s):\\n    reversed_s = s[::-1]\\n    return s == reversed_s\\n\\nprint(is_palindrome(\"racecar\"))",
+        "hint":  "Strings in Python do not have a .reverse() method.",
+        "explanation":  "Strings have no .reverse() method. Use slicing s[::-1] to reverse a string."
+    },
+    {
+        "title":  "Scope Error",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "def increment():\\n    count += 1\\n    return count\\n\\ncount = 0\\nprint(increment())",
+        "correctCode":  "def increment():\\n    global count\\n    count += 1\\n    return count\\n\\ncount = 0\\nprint(increment())",
+        "hint":  "Can you modify a global variable inside a function without declaring it?",
+        "explanation":  "Modifying a global variable inside a function requires the global keyword."
+    },
+    {
+        "title":  "List Copy Bug",
+        "language":  "python",
+        "difficulty":  "Hard",
+        "buggyCode":  "original = [1, 2, [3, 4]]\\ncopy = original.copy()\\ncopy[2].append(5)\\nprint(\"Original:\", original)\\nprint(\"Copy:\", copy)",
+        "correctCode":  "import copy\\noriginal = [1, 2, [3, 4]]\\ndeep = copy.deepcopy(original)\\ndeep[2].append(5)\\nprint(\"Original:\", original)\\nprint(\"Copy:\", deep)",
+        "hint":  "What kind of copy does .copy() make for nested lists?",
+        "explanation":  ".copy() is a shallow copy. Nested lists are still shared. Use copy.deepcopy() for independent copies."
+    },
+    {
+        "title":  "Off-by-One Range",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "def print_numbers(n):\\n    for i in range(n):\\n        print(i + 1, end=\" \")\\n\\nprint_numbers(5)\\n# Expected: 1 2 3 4 5\\n# But also need to print 0",
+        "correctCode":  "def print_numbers(n):\\n    for i in range(n + 1):\\n        print(i, end=\" \")\\n\\nprint_numbers(5)\\n# Prints: 0 1 2 3 4 5",
+        "hint":  "Should the range include n or n+1?",
+        "explanation":  "range(n) goes from 0 to n-1. To include n, use range(n+1) and print i directly."
+    },
+    {
+        "title":  "Type Error Concatenation",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "age = 25\\nmessage = \"I am \" + age + \" years old\"\\nprint(message)",
+        "correctCode":  "age = 25\\nmessage = \"I am \" + str(age) + \" years old\"\\nprint(message)",
+        "hint":  "Can you concatenate a string and an integer directly?",
+        "explanation":  "Python cannot concatenate str and int with +. Convert age to str using str(age)."
+    },
+    {
+        "title":  "Missing Self",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "class Dog:\\n    def bark():\\n        print(\"Woof\")\\n\\nd = Dog()\\nd.bark()",
+        "correctCode":  "class Dog:\\n    def bark(self):\\n        print(\"Woof\")\\n\\nd = Dog()\\nd.bark()",
+        "hint":  "Instance methods must take a reference to the instance as the first argument.",
+        "explanation":  "Instance methods require \"self\" as their first parameter."
+    },
+    {
+        "title":  "Indentation Error",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "def check(x):\\nif x \u003e 5:\\n    print(\"Big\")",
+        "correctCode":  "def check(x):\\n    if x \u003e 5:\\n        print(\"Big\")",
+        "hint":  "Python relies on indentation to define blocks.",
+        "explanation":  "Code blocks inside functions and conditionals must be indented properly."
+    },
+    {
+        "title":  "Tuple Modification",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "t = (1, 2, 3)\\nt[0] = 5\\nprint(t)",
+        "correctCode":  "t = (5, 2, 3)\\nprint(t)",
+        "hint":  "Can you modify a tuple after creating it?",
+        "explanation":  "Tuples are immutable. You cannot assign to their indices."
+    },
+    {
+        "title":  "File Handling",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "f = open(\"data.txt\", \"r\")\\ndata = f.read()\\n# Do something with data\\n# File is left open",
+        "correctCode":  "with open(\"data.txt\", \"r\") as f:\\n    data = f.read()\\n# Do something with data",
+        "hint":  "What is the safest way to open files in Python?",
+        "explanation":  "Using a \"with\" statement ensures the file is properly closed even if an exception occurs."
+    },
+    {
+        "title":  "Exception Syntax",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "try:\\n    x = 1 / 0\\ncatch Exception e:\\n    print(\"Error\")",
+        "correctCode":  "try:\\n    x = 1 / 0\\nexcept Exception as e:\\n    print(\"Error\")",
+        "hint":  "What is the keyword for catching exceptions in Python?",
+        "explanation":  "Python uses \"except Exception as e:\" rather than \"catch\"."
+    },
+    {
+        "title":  "String Mutability",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "s = \"hello\"\\ns[0] = \"H\"\\nprint(s)",
+        "correctCode":  "s = \"Hello\"\\nprint(s)",
+        "hint":  "Can you change characters in a Python string by index?",
+        "explanation":  "Strings are immutable in Python. You must create a new string."
+    },
+    {
+        "title":  "Equality Operator",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "if x = 5:\\n    print(\"Five\")",
+        "correctCode":  "if x == 5:\\n    print(\"Five\")",
+        "hint":  "= is assignment, == is comparison.",
+        "explanation":  "Use == for comparison in if statements."
+    },
+    {
+        "title":  "Undefined Variable",
+        "language":  "python",
+        "difficulty":  "Easy",
+        "buggyCode":  "def calc():\\n    print(result)\\n    result = 5\\ncalc()",
+        "correctCode":  "def calc():\\n    result = 5\\n    print(result)\\ncalc()",
+        "hint":  "Variables must be assigned before they are used.",
+        "explanation":  "Trying to print a variable before assigning it raises an UnboundLocalError."
+    },
+    {
+        "title":  "Set Operations",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "s1 = {1, 2}\\ns2 = {2, 3}\\nres = s1 + s2",
+        "correctCode":  "s1 = {1, 2}\\ns2 = {2, 3}\\nres = s1.union(s2)",
+        "hint":  "You cannot use the + operator to join sets.",
+        "explanation":  "Use .union() or the | operator to combine sets."
+    },
+    {
+        "title":  "Lambda Syntax",
+        "language":  "python",
+        "difficulty":  "Medium",
+        "buggyCode":  "f = lambda x: return x * 2\\nprint(f(3))",
+        "correctCode":  "f = lambda x: x * 2\\nprint(f(3))",
+        "hint":  "Do lambdas need a return keyword?",
+        "explanation":  "Lambda functions implicitly return the expression result; \"return\" is a syntax error."
+    },
+    {
+        "title":  "Missing Semicolon",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int x = 10\\n    printf(\"Value: %d\\\\n\", x);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int x = 10;\\n    printf(\"Value: %d\\\\n\", x);\\n    return 0;\\n}",
+        "hint":  "Every statement in C must end with something.",
+        "explanation":  "Missing semicolon after int x = 10. C requires semicolons to terminate statements."
+    },
+    {
+        "title":  "Printf Format Specifier",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    float pi = 3.14159;\\n    printf(\"Pi is: %d\\\\n\", pi);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    float pi = 3.14159;\\n    printf(\"Pi is: %f\\\\n\", pi);\\n    return 0;\\n}",
+        "hint":  "What format specifier is used for floating-point numbers?",
+        "explanation":  "%d is for integers. Use %f for float values."
+    },
+    {
+        "title":  "Array Out of Bounds",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int arr[5] = {1, 2, 3, 4, 5};\\n    for (int i = 0; i \u003c= 5; i++) {\\n        printf(\"%d \", arr[i]);\\n    }\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int arr[5] = {1, 2, 3, 4, 5};\\n    for (int i = 0; i \u003c 5; i++) {\\n        printf(\"%d \", arr[i]);\\n    }\\n    return 0;\\n}",
+        "hint":  "An array of size 5 has valid indices 0 through ___.",
+        "explanation":  "Using i \u003c= 5 accesses arr[5] which is out of bounds. Use i \u003c 5."
+    },
+    {
+        "title":  "Uninitialized Pointer",
+        "language":  "c",
+        "difficulty":  "Hard",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int *ptr;\\n    *ptr = 42;\\n    printf(\"Value: %d\\\\n\", *ptr);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstdlib.h\u003e\\nint main() {\\n    int *ptr = (int *)malloc(sizeof(int));\\n    *ptr = 42;\\n    printf(\"Value: %d\\\\n\", *ptr);\\n    free(ptr);\\n    return 0;\\n}",
+        "hint":  "Where does the pointer point to before you assign a value?",
+        "explanation":  "Dereferencing an uninitialized pointer is undefined behavior. Allocate memory with malloc first."
+    },
+    {
+        "title":  "Scanf Missing Ampersand",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int num;\\n    printf(\"Enter a number: \");\\n    scanf(\"%d\", num);\\n    printf(\"You entered: %d\\\\n\", num);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int num;\\n    printf(\"Enter a number: \");\\n    scanf(\"%d\", \u0026num);\\n    printf(\"You entered: %d\\\\n\", num);\\n    return 0;\\n}",
+        "hint":  "scanf needs the address of the variable.",
+        "explanation":  "scanf requires a pointer (address). Use \u0026num instead of num."
+    },
+    {
+        "title":  "Switch Missing Break",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int day = 3;\\n    switch (day) {\\n        case 1: printf(\"Monday\\\\n\");\\n        case 2: printf(\"Tuesday\\\\n\");\\n        case 3: printf(\"Wednesday\\\\n\");\\n        case 4: printf(\"Thursday\\\\n\");\\n        default: printf(\"Other\\\\n\");\\n    }\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int day = 3;\\n    switch (day) {\\n        case 1: printf(\"Monday\\\\n\"); break;\\n        case 2: printf(\"Tuesday\\\\n\"); break;\\n        case 3: printf(\"Wednesday\\\\n\"); break;\\n        case 4: printf(\"Thursday\\\\n\"); break;\\n        default: printf(\"Other\\\\n\"); break;\\n    }\\n    return 0;\\n}",
+        "hint":  "Without break, execution \"falls through\" to the next case.",
+        "explanation":  "Missing break statements cause fall-through. Add break after each case."
+    },
+    {
+        "title":  "String Comparison",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char str1[] = \"hello\";\\n    char str2[] = \"hello\";\\n    if (str1 == str2) {\\n        printf(\"Equal\\\\n\");\\n    } else {\\n        printf(\"Not Equal\\\\n\");\\n    }\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstring.h\u003e\\nint main() {\\n    char str1[] = \"hello\";\\n    char str2[] = \"hello\";\\n    if (strcmp(str1, str2) == 0) {\\n        printf(\"Equal\\\\n\");\\n    } else {\\n        printf(\"Not Equal\\\\n\");\\n    }\\n    return 0;\\n}",
+        "hint":  "In C, == compares addresses of arrays, not contents.",
+        "explanation":  "== compares pointer addresses. Use strcmp() from string.h to compare string content."
+    },
+    {
+        "title":  "Division by Zero",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int a = 10, b = 0;\\n    int result = a / b;\\n    printf(\"Result: %d\\\\n\", result);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int a = 10, b = 0;\\n    if (b != 0) {\\n        int result = a / b;\\n        printf(\"Result: %d\\\\n\", result);\\n    } else {\\n        printf(\"Error: Division by zero\\\\n\");\\n    }\\n    return 0;\\n}",
+        "hint":  "What happens when you divide by zero?",
+        "explanation":  "Division by zero causes undefined behavior in C. Always check the divisor before dividing."
+    },
+    {
+        "title":  "Memory Leak",
+        "language":  "c",
+        "difficulty":  "Hard",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstdlib.h\u003e\\nint main() {\\n    for (int i = 0; i \u003c 5; i++) {\\n        int *p = (int *)malloc(sizeof(int));\\n        *p = i * 10;\\n        printf(\"%d \", *p);\\n    }\\n    printf(\"\\\\n\");\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstdlib.h\u003e\\nint main() {\\n    for (int i = 0; i \u003c 5; i++) {\\n        int *p = (int *)malloc(sizeof(int));\\n        *p = i * 10;\\n        printf(\"%d \", *p);\\n        free(p);\\n    }\\n    printf(\"\\\\n\");\\n    return 0;\\n}",
+        "hint":  "What happens to allocated memory when you do not release it?",
+        "explanation":  "Memory allocated with malloc is never freed, causing a memory leak. Add free(p) after use."
+    },
+    {
+        "title":  "Return Type Mismatch",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint add(int a, int b) {\\n    float result = a + b;\\n    return result;\\n}\\nint main() {\\n    printf(\"Sum: %f\\\\n\", add(3, 4));\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nfloat add(int a, int b) {\\n    float result = a + b;\\n    return result;\\n}\\nint main() {\\n    printf(\"Sum: %.1f\\\\n\", add(3, 4));\\n    return 0;\\n}",
+        "hint":  "Check if the return type matches what is actually returned and printed.",
+        "explanation":  "Function returns int but stores float. Change return type to float and use %f in printf."
+    },
+    {
+        "title":  "Single Quotes for Strings",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char str[] = \u0027hello\u0027;\\n    printf(\"%s\", str);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char str[] = \"hello\";\\n    printf(\"%s\", str);\\n    return 0;\\n}",
+        "hint":  "In C, single quotes are for chars, double quotes for strings.",
+        "explanation":  "Use double quotes \"\" for string literals."
+    },
+    {
+        "title":  "Main Signature",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nvoid main() {\\n    printf(\"Hello\\\\n\");\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    printf(\"Hello\\\\n\");\\n    return 0;\\n}",
+        "hint":  "What is the standard return type for main in C?",
+        "explanation":  "Standard C requires main to return int, usually returning 0 on success."
+    },
+    {
+        "title":  "Assignment vs Equality",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int a = 5;\\n    if (a = 10) {\\n        printf(\"a is 10\\\\n\");\\n    }\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int a = 5;\\n    if (a == 10) {\\n        printf(\"a is 10\\\\n\");\\n    }\\n    return 0;\\n}",
+        "hint":  "Single = is assignment. What does it return?",
+        "explanation":  "= assigns 10 to a and evaluates to true. Use == for comparison."
+    },
+    {
+        "title":  "Scanf String",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char name[20];\\n    scanf(\"%s\", \u0026name);\\n    printf(\"%s\\\\n\", name);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char name[20];\\n    scanf(\"%s\", name);\\n    printf(\"%s\\\\n\", name);\\n    return 0;\\n}",
+        "hint":  "An array name decays to a pointer.",
+        "explanation":  "For char arrays, the name itself is a pointer. You do not need the \u0026 operator for scanf %s."
+    },
+    {
+        "title":  "Dangling Pointer",
+        "language":  "c",
+        "difficulty":  "Hard",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint* getNum() {\\n    int x = 5;\\n    return \u0026x;\\n}\\nint main() {\\n    int* ptr = getNum();\\n    printf(\"%d\\\\n\", *ptr);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstdlib.h\u003e\\nint* getNum() {\\n    int* x = malloc(sizeof(int));\\n    *x = 5;\\n    return x;\\n}\\nint main() {\\n    int* ptr = getNum();\\n    printf(\"%d\\\\n\", *ptr);\\n    free(ptr);\\n    return 0;\\n}",
+        "hint":  "Local variables are destroyed when the function returns.",
+        "explanation":  "Returning a pointer to a local variable creates a dangling pointer. Allocate on the heap."
+    },
+    {
+        "title":  "For Loop Syntax",
+        "language":  "c",
+        "difficulty":  "Easy",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    for(int i=0, i\u003c5, i++) {\\n        printf(\"%d\", i);\\n    }\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    for(int i=0; i\u003c5; i++) {\\n        printf(\"%d\", i);\\n    }\\n    return 0;\\n}",
+        "hint":  "What separator is used in a for loop?",
+        "explanation":  "For loop parts must be separated by semicolons (;), not commas (,)."
+    },
+    {
+        "title":  "String Buffer Overflow",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstring.h\u003e\\nint main() {\\n    char dest[5];\\n    strcpy(dest, \"HelloWorld\");\\n    printf(\"%s\\\\n\", dest);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\n#include \u003cstring.h\u003e\\nint main() {\\n    char dest[15];\\n    strcpy(dest, \"HelloWorld\");\\n    printf(\"%s\\\\n\", dest);\\n    return 0;\\n}",
+        "hint":  "Is the destination array large enough?",
+        "explanation":  "Copying a large string into a smaller array causes buffer overflow. Increase array size."
+    },
+    {
+        "title":  "Pointer Arithmetic",
+        "language":  "c",
+        "difficulty":  "Medium",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int arr[] = {10, 20, 30};\\n    int *p = arr;\\n    p = p + 4;\\n    printf(\"%d\\\\n\", *p);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    int arr[] = {10, 20, 30};\\n    int *p = arr;\\n    p = p + 1;\\n    printf(\"%d\\\\n\", *p);\\n    return 0;\\n}",
+        "hint":  "Adding 4 to a pointer advances it by 4 elements.",
+        "explanation":  "p+4 goes out of bounds. To go to the next element, just do p+1."
+    },
+    {
+        "title":  "Sizeof Array Param",
+        "language":  "c",
+        "difficulty":  "Hard",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nvoid printSize(int arr[]) {\\n    printf(\"%lu\\\\n\", sizeof(arr));\\n}\\nint main() {\\n    int myArr[10];\\n    printSize(myArr);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nvoid printSize(int arr[], int size) {\\n    printf(\"%d\\\\n\", size * sizeof(int));\\n}\\nint main() {\\n    int myArr[10];\\n    printSize(myArr, 10);\\n    return 0;\\n}",
+        "hint":  "Arrays passed to functions decay to pointers.",
+        "explanation":  "sizeof(arr) in a function returns the size of a pointer, not the array. Pass size explicitly."
+    },
+    {
+        "title":  "Modifying String Literal",
+        "language":  "c",
+        "difficulty":  "Hard",
+        "buggyCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char *str = \"Hello\";\\n    str[0] = \u0027h\u0027;\\n    printf(\"%s\\\\n\", str);\\n    return 0;\\n}",
+        "correctCode":  "#include \u003cstdio.h\u003e\\nint main() {\\n    char str[] = \"Hello\";\\n    str[0] = \u0027h\u0027;\\n    printf(\"%s\\\\n\", str);\\n    return 0;\\n}",
+        "hint":  "String literals are stored in read-only memory.",
+        "explanation":  "Modifying a string literal causes undefined behavior. Use a char array instead."
+    }
+]

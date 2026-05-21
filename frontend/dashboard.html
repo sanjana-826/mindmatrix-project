@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindMatrix Dashboard — Access Quiz, Debug, DSA, and Chat">
+    <title>MindMatrix — Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Welcome, <span id="welcomeUser">Student</span> 👋</h1>
+            <p>Choose a module to get started</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="module-card" onclick="window.location.href='quiz.html'">
+                <div class="card-icon">🧠</div>
+                <h3>Quiz Arena</h3>
+                <p>Test your knowledge with multiple-choice questions on programming and CS fundamentals.</p>
+            </div>
+
+            <div class="module-card" onclick="window.location.href='debug.html'">
+                <div class="card-icon">🐞</div>
+                <h3>Debug Lab</h3>
+                <p>Find and fix bugs in code snippets. Sharpen your debugging skills with real examples.</p>
+            </div>
+
+            <div class="module-card" onclick="window.location.href='dsa.html'">
+                <div class="card-icon">💻</div>
+                <h3>DSA Practice</h3>
+                <p>Solve Data Structures & Algorithms problems. Practice arrays, strings, sorting, and more.</p>
+            </div>
+
+            <div class="module-card" onclick="window.location.href='chat.html'">
+                <div class="card-icon">💬</div>
+                <h3>Student Lounge</h3>
+                <p>Chat with fellow students in real-time. Discuss problems, share tips, and collaborate.</p>
+            </div>
+
+            <div class="module-card" onclick="window.location.href='placement.html'">
+                <div class="card-icon">🎯</div>
+                <h3>Placement Prep</h3>
+                <p>Build an ATS-optimized resume and practice previous year questions from top companies.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

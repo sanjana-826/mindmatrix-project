@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MindMatrix Admin Panel — Manage Quiz, Debug, and DSA content">
+    <title>MindMatrix — Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-title">Admin Panel</div>
+            <ul class="sidebar-nav" id="sidebarNav">
+                <li><a href="#" class="active" data-section="dashboard" onclick="showSection('dashboard')">
+                    <span class="nav-icon">📊</span> Dashboard
+                </a></li>
+                <li><a href="#" data-section="quiz" onclick="showSection('quiz')">
+                    <span class="nav-icon">🧠</span> Quiz Questions
+                </a></li>
+                <li><a href="#" data-section="debug" onclick="showSection('debug')">
+                    <span class="nav-icon">🐞</span> Debug Problems
+                </a></li>
+                <li><a href="#" data-section="dsa" onclick="showSection('dsa')">
+                    <span class="nav-icon">💻</span> DSA Problems
+                </a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content" id="adminContent">
+            <div class="admin-loading">Loading admin panel...</div>
+        </main>
+    </div>
+
+    <!-- Modal Container -->
+    <div class="admin-modal-overlay" id="adminModal">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h3 id="modalTitle">Add Item</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="admin-modal-body" id="modalBody"></div>
+            <div class="admin-modal-footer" id="modalFooter"></div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
